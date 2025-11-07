@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎮 WebSite Keluar Masuk Barang</title>
+  <style>
+    /* ===== Tema Gaming Merah + Hitam ===== */
+    body {
+      font-family: 'Orbitron', Arial, sans-serif;
+      background: radial-gradient(circle at top, #1a0000 0%, #0a0000 100%);
+      color: #fff;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #ff1a1a;
+      text-shadow: 0 0 15px #ff1a1a, 0 0 30px #990000;
+      font-size: 2.2em;
+      letter-spacing: 1px;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      margin-top: 20px;
+    }
+
+    .form-section {
+      background: rgba(30, 0, 0, 0.85);
+      padding: 20px;
+      margin: 10px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(255, 0, 0, 0.4);
+      width: 320px;
+      border: 1px solid rgba(255, 0, 0, 0.5);
+      transition: 0.3s;
+    }
+
+    .form-section:hover {
+      box-shadow: 0 0 25px #ff1a1a, 0 0 40px #990000;
+      transform: scale(1.03);
+    }
+
+    h2 {
+      color: #ff1a1a;
+      text-align: center;
+      text-shadow: 0 0 10px #ff1a1a;
+    }
+
+    input, textarea {
+      width: 100%;
+      margin: 8px 0;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #990000;
+      background: rgba(20, 0, 0, 0.8);
+      color: #fff;
+      outline: none;
+      font-family: 'Consolas', monospace;
+      transition: 0.2s;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #ff1a1a;
+      box-shadow: 0 0 10px #ff1a1a;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 50px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: linear-gradient(90deg, #ff0000, #990000);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      letter-spacing: 1px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      box-shadow: 0 0 15px #ff1a1a, 0 0 25px #990000;
+      transform: scale(1.05);
+    }
+
+    .table-section {
+      width: 98%;
+      background: rgba(30, 0, 0, 0.85);
+      padding: 20px;
+      margin-top: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 25px rgba(255, 0, 0, 0.5);
+      border: 1px solid rgba(255, 0, 0, 0.4);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      color: #fff;
+    }
+
+    th, td {
+      border: 1px solid rgba(255, 0, 0, 0.3);
+      padding: 8px;
+      text-align: center;
+    }
+
+    th {
+      background: linear-gradient(90deg, #ff0000, #990000);
+      color: #fff;
+      text-shadow: 0 0 5px #000;
+    }
+
+    tr:nth-child(even) {
+      background: rgba(255, 0, 0, 0.05);
+    }
+
+    tr:hover {
+      background: rgba(255, 0, 0, 0.2);
+      transition: 0.2s;
+    }
+
+    img {
+      width: 80px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 5px;
+      border: 2px solid #ff1a1a;
+      box-shadow: 0 0 10px #990000;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎮 WebSite Keluar Masuk Barang</h1>
+
+  <div class="container">
+    <!-- Form Barang Masuk -->
+    <div class="form-section">
+      <h2>Tambah Barang Masuk</h2>
+      <input type="text" id="namaBarang" placeholder="Nama Barang">
+      <input type="text" id="merekBarang" placeholder="Merek Barang">
+      <textarea id="spesifikasiBarang" placeholder="Spesifikasi Barang"></textarea>
+      <input type="date" id="tanggalPembelian" placeholder="Tanggal Pembelian">
+      <input type="text" id="supplierBarang" placeholder="Supplier">
+      <input type="number" id="hargaBarang" placeholder="Harga Barang per Unit (Rp)">
+      <input type="number" id="estimasiJual" placeholder="Estimasi Harga Jual per Unit (Rp)">
+      <input type="number" id="jumlahBarang" placeholder="Jumlah Barang">
+      <textarea id="keteranganBarang" placeholder="Keterangan Barang"></textarea>
+      <input type="file" id="fotoBarang" accept="image/*">
+      <button onclick="tambahBarang()">Tambah</button>
+    </div>
+
+    <!-- Form Barang Keluar -->
+    <div class="form-section">
+      <h2>Barang Keluar</h2>
+      <input type="text" id="idKeluar" placeholder="ID Barang">
+      <input type="number" id="jumlahKeluar" placeholder="Jumlah Keluar">
+      <button onclick="barangKeluar()">Proses</button>
+    </div>
+  </div>
+
+  <!-- Tabel Data Barang -->
+  <div class="table-section">
+    <h2>Data Barang</h2>
+    <table id="tabelBarang">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Foto</th>
+          <th>Nama</th>
+          <th>Merek</th>
+          <th>Spesifikasi</th>
+          <th>Tanggal Pembelian</th>
+          <th>Supplier</th>
+          <th>Harga Barang</th>
+          <th>Estimasi Jual</th>
+          <th>Jumlah</th>
+          <th>Total (Rp)</th>
+          <th>Keterangan</th>
+          <th>Tanggal Masuk</th>
+          <th>Tanggal Keluar Terakhir</th>
+        </tr>
+      </thead>
+      <tbody id="tabelBody"></tbody>
+    </table>
+  </div>
+
+  <script>
+    let barangList = JSON.parse(localStorage.getItem("barangList")) || [];
+    let idCounter = barangList.length ? Math.max(...barangList.map(b => b.id)) + 1 : 1;
+
+    function simpanKeLocalStorage() {
+      localStorage.setItem("barangList", JSON.stringify(barangList));
+    }
+
+    function tambahBarang() {
+      const nama = document.getElementById('namaBarang').value.trim();
+      const merek = document.getElementById('merekBarang').value.trim();
+      const spesifikasi = document.getElementById('spesifikasiBarang').value.trim();
+      const tanggalPembelian = document.getElementById('tanggalPembelian').value;
+      const supplier = document.getElementById('supplierBarang').value.trim();
+      const hargaBarang = parseFloat(document.getElementById('hargaBarang').value);
+      const estimasiJual = parseFloat(document.getElementById('estimasiJual').value);
+      const jumlah = parseInt(document.getElementById('jumlahBarang').value);
+      const keterangan = document.getElementById('keteranganBarang').value.trim();
+      const fileInput = document.getElementById('fotoBarang');
+      const file = fileInput.files[0];
+
+      if (!nama || !merek || !spesifikasi || !tanggalPembelian || !supplier ||
+          isNaN(hargaBarang) || hargaBarang <= 0 || isNaN(estimasiJual) || estimasiJual <= 0 ||
+          isNaN(jumlah) || jumlah <= 0) {
+        alert("Isi semua data dengan benar!");
+        return;
+      }
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          simpanBarang(nama, merek, spesifikasi, tanggalPembelian, supplier, hargaBarang, estimasiJual, jumlah, keterangan, e.target.result);
+        };
+        reader.readAsDataURL(file);
+      } else {
+        simpanBarang(nama, merek, spesifikasi, tanggalPembelian, supplier, hargaBarang, estimasiJual, jumlah, keterangan, "https://via.placeholder.com/80");
+      }
+    }
+
+    function simpanBarang(nama, merek, spesifikasi, tanggalPembelian, supplier, hargaBarang, estimasiJual, jumlah, keterangan, foto) {
+      const total = jumlah * estimasiJual;
+      const barang = {
+        id: idCounter++,
+        nama,
+        merek,
+        spesifikasi,
+        tanggalPembelian,
+        supplier,
+        hargaBarang,
+        estimasiJual,
+        jumlah,
+        total,
+        keterangan,
+        foto,
+        tanggalMasuk: new Date().toLocaleString(),
+        tanggalKeluar: "-"
+      };
+      barangList.push(barang);
+      simpanKeLocalStorage();
+      renderTabel();
+      clearForm();
+    }
+
+    function clearForm() {
+      document.getElementById('namaBarang').value = "";
+      document.getElementById('merekBarang').value = "";
+      document.getElementById('spesifikasiBarang').value = "";
+      document.getElementById('tanggalPembelian').value = "";
+      document.getElementById('supplierBarang').value = "";
+      document.getElementById('hargaBarang').value = "";
+      document.getElementById('estimasiJual').value = "";
+      document.getElementById('jumlahBarang').value = "";
+      document.getElementById('keteranganBarang').value = "";
+      document.getElementById('fotoBarang').value = "";
+    }
+
+    function barangKeluar() {
+      const id = parseInt(document.getElementById('idKeluar').value);
+      const jumlahKeluar = parseInt(document.getElementById('jumlahKeluar').value);
+      const barang = barangList.find(b => b.id === id);
+      if (!barang) { alert("ID tidak ditemukan!"); return; }
+      if (jumlahKeluar > barang.jumlah) { alert("Jumlah keluar melebihi stok!"); return; }
+
+      barang.jumlah -= jumlahKeluar;
+      barang.total = barang.jumlah * barang.estimasiJual;
+      barang.tanggalKeluar = new Date().toLocaleString();
+      simpanKeLocalStorage();
+      renderTabel();
+      document.getElementById('idKeluar').value = "";
+      document.getElementById('jumlahKeluar').value = "";
+    }
+
+    function renderTabel() {
+      const tbody = document.getElementById('tabelBody');
+      tbody.innerHTML = "";
+      barangList.forEach(b => {
+        const row = `
+          <tr>
+            <td>${b.id}</td>
+            <td><img src="${b.foto}" alt="${b.nama}"></td>
+            <td>${b.nama}</td>
+            <td>${b.merek}</td>
+            <td>${b.spesifikasi}</td>
+            <td>${b.tanggalPembelian}</td>
+            <td>${b.supplier}</td>
+            <td>Rp ${b.hargaBarang.toLocaleString()}</td>
+            <td>Rp ${b.estimasiJual.toLocaleString()}</td>
+            <td>${b.jumlah}</td>
+            <td>Rp ${b.total.toLocaleString()}</td>
+            <td>${b.keterangan}</td>
+            <td>${b.tanggalMasuk}</td>
+            <td>${b.tanggalKeluar}</td>
+          </tr>
+        `;
+        tbody.innerHTML += row;
+      });
+    }
+
+    window.onload = renderTabel;
+  </script>
+</body>
+</html>
